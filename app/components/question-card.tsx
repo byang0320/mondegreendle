@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from "react";
 import type { PlayerQuestion } from "@/lib/questions/types";
+import { YouTubeClip } from "./youtube-clip";
 
 type QuestionCardProps = {
   question: PlayerQuestion;
@@ -9,15 +10,22 @@ type QuestionCardProps = {
 
 export function QuestionCard({ question, headingRef, children }: QuestionCardProps) {
   return (
-    <section className="question-card">
+    <section className="question-card game-question">
       <header>
         <h2 ref={headingRef} tabIndex={-1}>{question.songTitle}</h2>
         <p>{question.artist}</p>
       </header>
 
-      <div className="clip-placeholder">
-        Video playback is coming soon.
-      </div>
+      {question.youtubeVideoId ? (
+        <YouTubeClip
+          videoId={question.youtubeVideoId}
+          title={question.songTitle}
+          startSeconds={question.startSeconds}
+          endSeconds={question.endSeconds}
+        />
+      ) : (
+        <p>No video is available for this question.</p>
+      )}
 
       {children}
     </section>

@@ -18,7 +18,7 @@ body {
   line-height: 1.5;
 }
 
-h1, h2, h3, p, dl, dd {
+h1, h2, h3, h4, p, dl, dd {
   margin: 0;
 }
 
@@ -67,10 +67,23 @@ a {
 }
 
 .lives-hearts {
+  display: inline-flex;
+  gap: 0.15em;
   color: #a51d46;
   font-size: 1.125rem;
   line-height: 1;
-  letter-spacing: 0.08em;
+}
+
+.life-heart {
+  position: relative;
+  display: grid;
+  width: 1.15em;
+  height: 1.2em;
+  place-items: center;
+}
+
+.heart-shatter {
+  display: none;
 }
 
 .sr-only {
@@ -101,16 +114,39 @@ a {
   font-size: 0.875rem;
 }
 
-.clip-placeholder {
-  display: grid;
-  aspect-ratio: 16 / 9;
-  place-items: center;
+.youtube-clip {
   margin-top: 1rem;
-  padding: 1rem;
-  border-radius: 0.75rem;
+}
+
+.youtube-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
   background: var(--text);
-  color: #e7e5e4;
-  text-align: center;
+}
+
+.youtube-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.clip-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.clip-recovery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.75rem;
   font-size: 0.875rem;
 }
 
@@ -125,6 +161,7 @@ a {
 
 .guess-controls {
   display: grid;
+  align-items: start;
   gap: 0.5rem;
   margin-block: 0.5rem;
 }
@@ -140,6 +177,27 @@ a {
   font: inherit;
 }
 
+.guess-field {
+  min-width: 0;
+}
+
+.guess-field input {
+  display: block;
+  width: 100%;
+}
+
+.form-field[aria-invalid="true"] {
+  border-color: #a51d46;
+  background: #fff1f2;
+}
+
+.form-field-error {
+  display: block;
+  margin-top: 0.25rem;
+  color: #a51d46;
+  font-size: 0.8125rem;
+}
+
 .game-button {
   border-color: var(--text);
   background: var(--text);
@@ -149,12 +207,25 @@ a {
   font-weight: 600;
 }
 
+.game-button.clip-secondary {
+  border-color: var(--border);
+  background: var(--page-background);
+  color: var(--text);
+}
+
 .guess-controls :disabled {
   border-color: var(--border);
   background: var(--page-background);
   color: var(--secondary-text);
-  cursor: not-allowed;
+  cursor: default;
   opacity: 1;
+}
+
+.clip-controls .game-button:disabled {
+  border-color: var(--border);
+  background: var(--border);
+  color: var(--secondary-text);
+  cursor: default;
 }
 
 .guess-result {
@@ -168,11 +239,26 @@ a {
   font-size: 1rem;
 }
 
-.guess-result dt {
-  margin-top: 0.5rem;
+.lyric-comparison {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.lyric-comparison div {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--page-background);
+}
+
+.guess-result dt, .reveal-details h4 {
   color: var(--secondary-text);
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+.reveal-details h4 {
+  margin-top: 0.75rem;
 }
 
 .guess-correct {
@@ -196,4 +282,111 @@ a {
   .guess-controls {
     grid-template-columns: minmax(0, 1fr) auto;
   }
+
+  .lyric-comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .game-question, .guess-result {
+    animation: rise-in 220ms ease-out both;
+  }
+
+  .reveal-details {
+    animation: rise-in 240ms 70ms ease-out both;
+  }
+
+  .life-heart-lost {
+    animation: show-lost-heart 2s ease-out both;
+  }
+
+  .heart-shatter {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .heart-shatter::before {
+    position: absolute;
+    inset: 0;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    content: "";
+    animation: heart-burst-ring 650ms 140ms ease-out both;
+  }
+
+  .heart-shard {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    animation: scatter-heart-shard 2s ease-out both;
+  }
+
+  .heart-shard-upper-left {
+    clip-path: polygon(0 0, 54% 0, 49% 29%, 58% 47%, 37% 57%, 0 52%);
+    --shard-x: -0.85rem;
+    --shard-y: -0.7rem;
+    --shard-rotation: -45deg;
+  }
+
+  .heart-shard-upper-right {
+    clip-path: polygon(54% 0, 100% 0, 100% 52%, 62% 62%, 58% 47%, 49% 29%);
+    --shard-x: 0.95rem;
+    --shard-y: -0.65rem;
+    --shard-rotation: 55deg;
+  }
+
+  .heart-shard-lower-left {
+    clip-path: polygon(0 52%, 37% 57%, 58% 47%, 53% 69%, 49% 100%, 0 100%);
+    --shard-x: -0.65rem;
+    --shard-y: 0.8rem;
+    --shard-rotation: -70deg;
+  }
+
+  .heart-shard-lower-right {
+    clip-path: polygon(58% 47%, 62% 62%, 100% 52%, 100% 100%, 49% 100%, 53% 69%);
+    --shard-x: 0.65rem;
+    --shard-y: 0.95rem;
+    --shard-rotation: 80deg;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes show-lost-heart {
+  0%, 28% { opacity: 0; }
+  60%, 100% { opacity: 1; }
+}
+
+@keyframes scatter-heart-shard {
+  0% { opacity: 1; transform: scale(1); }
+  13% { opacity: 1; transform: scale(1.55); }
+  37% {
+    opacity: 1;
+    transform: translate(var(--shard-x), var(--shard-y)) rotate(var(--shard-rotation));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--shard-x) * 1.7), calc(var(--shard-y) * 1.7))
+      rotate(var(--shard-rotation)) scale(0.35);
+  }
+}
+
+@keyframes heart-burst-ring {
+  0% { opacity: 0.65; transform: scale(0.85); }
+  100% { opacity: 0; transform: scale(2.5); }
 }

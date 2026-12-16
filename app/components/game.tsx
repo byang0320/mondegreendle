@@ -5,18 +5,23 @@ import type { GuessResult } from "@/lib/game/guess";
 import { advanceRun, recordGuess, shuffleQuestions, startingLives, startRun } from "@/lib/game/run";
 import type { PlayerQuestion } from "@/lib/questions/types";
 import { GuessForm } from "./guess-form";
+import { GuessReveal } from "./guess-reveal";
 import { LivesDisplay } from "./lives-display";
 import { QuestionCard } from "./question-card";
 
 export function Game({ initialQuestions }: { initialQuestions: readonly PlayerQuestion[] }) {
   const [run, setRun] = useState(() => startRun(initialQuestions));
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const gameStatusRef = useRef<HTMLDivElement>(null);
   const hasSubmittedGuess = useRef(false);
   const question = run.questions[run.questionIndex];
+  const lostLife = run.phase === "revealed" && !run.result.correct;
 
   useEffect(() => {
-    if (hasSubmittedGuess.current) headingRef.current?.focus();
-  }, [run]);
+    if (!hasSubmittedGuess.current) return;
+    headingRef.current?.focus({ preventScroll: lostLife });
+    if (lostLife) gameStatusRef.current?.scrollIntoView({ block: "nearest" });
+  }, [run, lostLife]);
 
   function handleGraded(result: GuessResult) {
     hasSubmittedGuess.current = true;
@@ -42,9 +47,9 @@ export function Game({ initialQuestions }: { initialQuestions: readonly PlayerQu
 
   return (
     <>
-      <div className="game-status">
+      <div className="game-status" ref={gameStatusRef}>
         <p>Question {run.questionIndex + 1} of {run.questions.length}</p>
-        <LivesDisplay remaining={run.lives} total={startingLives} />
+        <LivesDisplay remaining={run.lives} total={startingLives} lostLife={lostLife} />
       </div>
       <QuestionCard
         key={question.id}
@@ -52,28 +57,12 @@ export function Game({ initialQuestions }: { initialQuestions: readonly PlayerQu
         headingRef={run.phase === "guessing" ? headingRef : undefined}
       >
         {run.phase === "revealed" ? (
-          <section className="guess-result">
-            <h3
-              ref={headingRef}
-              tabIndex={-1}
-              className={run.result.correct ? "guess-correct" : "guess-error"}
-            >
-              {run.result.correct ? "Correct!" : "Incorrect. You lost a life."}
-            </h3>
-            <dl>
-              <dt>Actual lyric</dt>
-              <dd>{run.result.correctLyric}</dd>
-              <dt>Commonly misheard as</dt>
-              <dd>{run.result.misheardLyric}</dd>
-            </dl>
-            <button
-              type="button"
-              className="game-button game-continue"
-              onClick={() => setRun(advanceRun)}
-            >
-              {advanceRun(run).phase === "guessing" ? "Next question" : "View results"}
-            </button>
-          </section>
+          <GuessReveal
+            result={run.result}
+            headingRef={headingRef}
+            continueLabel={advanceRun(run).phase === "guessing" ? "Next question" : "View results"}
+            onContinue={() => setRun(advanceRun)}
+          />
         ) : (
           <GuessForm questionId={question.id} onGraded={handleGraded} />
         )}

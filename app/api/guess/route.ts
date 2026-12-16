@@ -1,5 +1,5 @@
 import { gradeGuess } from "@/lib/game/grade";
-import { maxGuessLength } from "@/lib/game/guess";
+import { emptyGuessMessage, maxGuessLength } from "@/lib/game/guess";
 import { findPublishedQuestion } from "@/lib/questions/repository";
 
 export async function POST(request: Request) {
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
 
   const result = gradeGuess(payload.guess, question);
   if (!result) {
-    return Response.json({ error: "Enter a lyric before submitting." }, { status: 400 });
+    return Response.json({ error: emptyGuessMessage }, { status: 400 });
   }
 
   return Response.json(result);

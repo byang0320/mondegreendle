@@ -20,5 +20,7 @@ export function gradeGuess(guess: string, question: Question): GuessResult | und
     correct: normalizedGuess === normalizeLyric(question.correctLyric),
     correctLyric: question.correctLyric,
     misheardLyric: question.misheardLyric,
+    explanation: question.explanation,
+    trivia: question.trivia,
   };
 }

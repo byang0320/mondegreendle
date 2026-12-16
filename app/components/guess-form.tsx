@@ -1,14 +1,20 @@
 import { useRef, useState, type FormEvent } from "react";
-import { maxGuessLength, type GuessResponse, type GuessResult } from "@/lib/game/guess";
+import { emptyGuessMessage, maxGuessLength, type GuessResponse, type GuessResult } from "@/lib/game/guess";
 
 type GuessFormProps = {
   questionId: string;
   onGraded: (result: GuessResult) => void;
 };
 
+type FormError = {
+  message: string;
+  invalidField?: boolean;
+};
+
 export function GuessForm({ questionId, onGraded }: GuessFormProps) {
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<FormError | null>(null);
   const [pending, setPending] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const submissionLocked = useRef(false);
 
   async function submitGuess(event: FormEvent<HTMLFormElement>) {
@@ -17,7 +23,8 @@ export function GuessForm({ questionId, onGraded }: GuessFormProps) {
 
     const guess = String(new FormData(event.currentTarget).get("guess") ?? "").trim();
     if (!guess) {
-      setError("Enter a lyric before submitting.");
+      setError({ message: emptyGuessMessage, invalidField: true });
+      inputRef.current?.focus();
       return;
     }
 
@@ -39,9 +46,12 @@ export function GuessForm({ questionId, onGraded }: GuessFormProps) {
         return;
       }
 
-      setError("error" in result ? result.error : "Could not check your guess. Try again.");
+      setError({
+        message: "error" in result ? result.error : "Could not check your guess. Try again.",
+        invalidField: response.status === 400,
+      });
     } catch {
-      setError("Could not check your guess. Try again.");
+      setError({ message: "Could not check your guess. Try again." });
     }
 
     submissionLocked.current = false;
@@ -49,25 +59,32 @@ export function GuessForm({ questionId, onGraded }: GuessFormProps) {
   }
 
   return (
-    <form className="guess" onSubmit={submitGuess}>
+    <form className="guess" onSubmit={submitGuess} noValidate>
       <label htmlFor="lyric-guess">What did you hear?</label>
       <div className="guess-controls">
-        <input
-          id="lyric-guess"
-          name="guess"
-          type="text"
-          maxLength={maxGuessLength}
-          aria-describedby={error ? "guess-error" : undefined}
-          disabled={pending}
-          onChange={() => setError(null)}
-          autoComplete="off"
-          required
-        />
+        <div className="guess-field">
+          <input
+            ref={inputRef}
+            className="form-field"
+            id="lyric-guess"
+            name="guess"
+            type="text"
+            maxLength={maxGuessLength}
+            aria-invalid={error?.invalidField || undefined}
+            aria-describedby={error ? "guess-error" : undefined}
+            disabled={pending}
+            onChange={() => setError(null)}
+            autoComplete="off"
+            required
+          />
+          {error && (
+            <span id="guess-error" className="form-field-error" role="alert">{error.message}</span>
+          )}
+        </div>
         <button type="submit" className="game-button" disabled={pending}>
           {pending ? "Checking…" : "Submit guess"}
         </button>
       </div>
-      {error && <p id="guess-error" className="guess-error" role="alert">{error}</p>}
     </form>
   );
 }
