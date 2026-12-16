@@ -19,6 +19,7 @@ export function GuessReveal({ result, headingRef, continueLabel, onContinue }: G
       >
         {result.correct ? "Correct!" : "Incorrect."}
       </h3>
+      {result.gradingExplanation && <p className="grading-explanation">{result.gradingExplanation}</p>}
       <dl className="lyric-comparison">
         <div>
           <dt>Actual lyric</dt>

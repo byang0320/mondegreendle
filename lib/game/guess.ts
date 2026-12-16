@@ -3,6 +3,7 @@ export const emptyGuessMessage = "Enter a lyric.";
 
 export type GuessResult = {
   correct: boolean;
+  gradingExplanation?: string;
   correctLyric: string;
   misheardLyric: string;
   explanation: string;

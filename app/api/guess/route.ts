@@ -1,5 +1,6 @@
 import { gradeGuess } from "@/lib/game/grade";
 import { emptyGuessMessage, maxGuessLength } from "@/lib/game/guess";
+import { LyricEvaluationError } from "@/lib/game/openai-grade";
 import { findPublishedQuestion } from "@/lib/questions/repository";
 
 export async function POST(request: Request) {
@@ -24,10 +25,17 @@ export async function POST(request: Request) {
     return Response.json({ error: "This question is unavailable. Refresh to start a new run." }, { status: 404 });
   }
 
-  const result = gradeGuess(payload.guess, question);
-  if (!result) {
-    return Response.json({ error: emptyGuessMessage }, { status: 400 });
-  }
+  try {
+    const result = await gradeGuess(payload.guess, question);
+    if (!result) {
+      return Response.json({ error: emptyGuessMessage }, { status: 400 });
+    }
 
-  return Response.json(result);
+    return Response.json(result);
+  } catch (error) {
+    if (error instanceof LyricEvaluationError) {
+      return Response.json({ error: error.message }, { status: error.status });
+    }
+    throw error;
+  }
 }

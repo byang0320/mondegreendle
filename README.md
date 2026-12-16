@@ -18,6 +18,14 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Lyric grading
+
+Create `.env.local` using `.env.example` as a template. Set `OPENAI_API_KEY` to your API key and restart the development server. `OPENAI_MODEL` is optional and defaults to `gpt-6-luna`. Overrides must support the Responses API, Structured Outputs, and reasoning effort `none`.
+
+For Vercel, add the same values as server-side environment variables. Keep the API key in `.env.local` or the deployment environment.
+
+Normalized exact matches and known mishearings work without a key. Other guesses use OpenAI. If OpenAI rejects the key, the game checks the full lyric using local text matching that ignores formatting and expands common contractions. Other service errors and timeouts let players retry with their life and attempt intact.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
