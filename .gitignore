@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# Local question bank
+/.mondegreendle/
+
 # vercel
 .vercel
 

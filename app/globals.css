@@ -27,10 +27,45 @@ a {
   text-underline-offset: 0.2em;
 }
 
+.corner-button {
+  position: fixed;
+  z-index: 2;
+  top: max(0.5rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--page-background);
+  color: #78716c;
+  font: inherit;
+  font-size: 0.8125rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.corner-button:hover {
+  background: #fff;
+  color: var(--text);
+}
+
+.corner-button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
 .page {
   max-width: 42rem;
   margin-inline: auto;
   padding: clamp(2.5rem, 7vw, 4rem) clamp(1rem, 4vw, 1.5rem);
+}
+
+.game-page {
+  /* Fit phones with small gutters, then use the middle half on wide screens. */
+  width: min(calc(100% - 1.5rem), max(32rem, 50%));
+  max-width: none;
+  padding-inline: 0;
+  container: game / inline-size;
+  overflow-wrap: anywhere;
 }
 
 .page-header {
@@ -54,7 +89,8 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  margin: 0 0.25rem 0.75rem;
+  /* Leave room for the heart shards to move without widening the page. */
+  margin: 0 0.875rem 0.75rem;
   color: var(--secondary-text);
   font-size: 0.875rem;
   font-weight: 600;
@@ -114,6 +150,10 @@ a {
   font-size: 0.875rem;
 }
 
+.game-page .question-card {
+  padding: clamp(0.75rem, 3cqi, 1.5rem);
+}
+
 .youtube-clip {
   margin-top: 1rem;
 }
@@ -122,6 +162,7 @@ a {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
+  /* YouTube requires at least 200px of player height. */
   min-height: 200px;
   background: var(--text);
 }
@@ -207,7 +248,7 @@ a {
   font-weight: 600;
 }
 
-.game-button.clip-secondary {
+.game-button.button-secondary {
   border-color: var(--border);
   background: var(--page-background);
   color: var(--text);
@@ -245,14 +286,28 @@ a {
 
 .lyric-comparison {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
+  overflow-wrap: anywhere;
 }
 
-.lyric-comparison div {
+.lyric-comparison > div {
   padding: 0.625rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 0.5rem;
   background: var(--page-background);
+}
+
+.game-page .lyric-comparison {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.game-page .lyric-comparison > div {
+  padding-inline: clamp(0.375rem, 1.5cqi, 0.75rem);
+}
+
+.lyric-comparison dd {
+  white-space: break-spaces;
 }
 
 .guess-result dt, .reveal-details h4 {
@@ -262,6 +317,10 @@ a {
 }
 
 .reveal-details h4 {
+  margin-top: 0.75rem;
+}
+
+.reveal-details p + p {
   margin-top: 0.75rem;
 }
 
@@ -277,17 +336,165 @@ a {
   margin-top: 1rem;
 }
 
+.guess-result > .game-continue {
+  width: 100%;
+}
+
 .game-button:focus-visible, .guess-controls input:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
-@media (min-width: 36rem) {
+.admin-page {
+  max-width: 52rem;
+}
+
+.admin-header, .admin-question-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-button-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.admin-back-link {
+  display: inline-block;
+  margin-top: var(--admin-header-spacing, 1rem);
+}
+
+.admin-header-with-back-link {
+  --admin-header-spacing: 1.5rem;
+  align-items: flex-start;
+  margin-bottom: var(--admin-header-spacing);
+}
+
+.edit-question-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+}
+
+.admin-question-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-sign-in {
+  max-width: 24rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.admin-sign-in input {
+  text-align: center;
+}
+
+.admin-sign-in .passcode-hint {
+  margin-top: 0.5rem;
+  color: #78716c;
+  font-size: 0.8125rem;
+}
+
+.admin-form, .admin-fields {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.admin-form .game-button {
+  justify-self: start;
+}
+
+.admin-sign-in .game-button, .admin-question-editor > .game-button {
+  justify-self: stretch;
+}
+
+.admin-field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.admin-field :where(.form-field) {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.admin-field textarea {
+  resize: vertical;
+}
+
+.admin-form :disabled {
+  cursor: default;
+}
+
+.admin-form .game-button:disabled {
+  border-color: var(--border);
+  background: var(--border);
+  color: var(--secondary-text);
+}
+
+.admin-delete {
+  margin-top: 1rem;
+}
+
+.admin-delete summary {
+  width: fit-content;
+  color: #a51d46;
+  cursor: pointer;
+}
+
+.admin-delete form {
+  margin-top: 0.75rem;
+}
+
+.admin-danger {
+  border-color: #a51d46;
+  background: #a51d46;
+}
+
+.question-card .admin-clip-timing {
+  margin-top: 0.75rem;
+}
+
+/* Switch game controls based on the space inside the column. */
+@container game (min-width: 30rem) {
   .guess-controls {
     grid-template-columns: minmax(0, 1fr) auto;
   }
+}
 
-  .lyric-comparison {
+@media (min-width: 36rem) {
+  .admin-page .lyric-comparison {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

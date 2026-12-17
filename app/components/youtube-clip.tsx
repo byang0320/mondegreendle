@@ -148,7 +148,7 @@ export function YouTubeClip({ videoId, title, startSeconds, endSeconds }: YouTub
         </button>
         <button
           type="button"
-          className="game-button clip-secondary"
+          className="game-button button-secondary"
           onClick={replay}
           disabled={!canReplay}
         >

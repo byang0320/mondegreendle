@@ -1,7 +1,7 @@
 import { gradeGuess } from "@/lib/game/grade";
 import { emptyGuessMessage, maxGuessLength } from "@/lib/game/guess";
 import { LyricEvaluationError } from "@/lib/game/openai-grade";
-import { findPublishedQuestion } from "@/lib/questions/repository";
+import { findQuestion } from "@/lib/questions/repository";
 
 export async function POST(request: Request) {
   const payload: unknown = await request.json().catch(() => null);
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const question = await findPublishedQuestion(payload.questionId);
+  const question = await findQuestion(payload.questionId);
   if (!question) {
     return Response.json({ error: "This question is unavailable. Refresh to start a new run." }, { status: 404 });
   }

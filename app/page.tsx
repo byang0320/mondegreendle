@@ -1,18 +1,19 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { shuffleQuestions } from "@/lib/game/run";
-import { listPublishedQuestions } from "@/lib/questions/repository";
+import { listPlayerQuestions } from "@/lib/questions/repository";
 import { Game } from "./components/game";
 
 async function LoadGame() {
   await connection();
-  const questions = await listPublishedQuestions();
+  const questions = await listPlayerQuestions();
 
   if (questions.length === 0) {
     return (
       <section className="question-card">
         <h2>No questions available</h2>
-        <p>Check back when a question has been published.</p>
+        <p>Check back when a question has been added.</p>
       </section>
     );
   }
@@ -22,17 +23,22 @@ async function LoadGame() {
 
 export default function Home() {
   return (
-    <main className="page">
-      <header className="page-header">
-        <h1>Mondegreendle</h1>
-        <p>
-          Listen to a song clip and guess what the singer actually said.
-        </p>
-      </header>
+    <>
+      <Link href="/admin" className="corner-button">
+        Admin
+      </Link>
+      <main className="page game-page">
+        <header className="page-header">
+          <h1>Mondegreendle</h1>
+          <p>
+            Listen to a song clip and guess what the singer actually said.
+          </p>
+        </header>
 
-      <Suspense fallback={<p role="status">Loading the question bank…</p>}>
-        <LoadGame />
-      </Suspense>
-    </main>
+        <Suspense fallback={<p role="status">Loading the question bank…</p>}>
+          <LoadGame />
+        </Suspense>
+      </main>
+    </>
   );
 }

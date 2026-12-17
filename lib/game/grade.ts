@@ -73,7 +73,7 @@ export async function gradeGuess(guess: string, question: Question): Promise<Gue
     gradingExplanation,
     correctLyric: question.correctLyric,
     misheardLyric: question.misheardLyric,
-    explanation: question.explanation,
-    trivia: question.trivia,
+    fairUseArgument: question.fairUseArgument,
+    funFact: question.funFact,
   };
 }

@@ -26,6 +26,16 @@ For Vercel, add the same values as server-side environment variables. Keep the A
 
 Normalized exact matches and known mishearings work without a key. Other guesses use OpenAI. If OpenAI rejects the key, the game checks the full lyric using local text matching that ignores formatting and expands common contractions. Other service errors and timeouts let players retry with their life and attempt intact.
 
+## Admin dashboard
+
+Set `ADMIN_PASSCODE` to a passcode you choose and `ADMIN_SESSION_SECRET` to a random secret of at least 32 characters in `.env.local`. You can generate a session secret with `openssl rand -hex 32`. Restart the dev server and visit `/admin` to sign in. Sessions expire after eight hours.
+
+Save a question to make it playable in new game runs. The dashboard’s **Preview** link shows the saved clip and answer reveal.
+
+The first edit copies the bundled sample questions to `.mondegreendle/questions.json`, which Git ignores. Set `QUESTION_BANK_PATH` if you need another writable path for a local Node.js instance. Keep a copy of the JSON file if you want to preserve your edits outside this checkout.
+
+The local JSON store is intended for one Node.js instance. Durable question edits on Vercel require a persistent storage service. [Vercel file system support](https://vercel.com/docs/functions/runtimes#file-system-support)
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

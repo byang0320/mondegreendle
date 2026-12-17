@@ -1,8 +1,9 @@
 import type { Ref } from "react";
-import type { GuessResult } from "@/lib/game/guess";
+import type { RevealedGuess } from "@/lib/game/guess";
+import { QuestionDetails } from "./question-details";
 
 type GuessRevealProps = {
-  result: GuessResult;
+  result: RevealedGuess;
   headingRef: Ref<HTMLHeadingElement>;
   continueLabel: string;
   onContinue: () => void;
@@ -20,22 +21,7 @@ export function GuessReveal({ result, headingRef, continueLabel, onContinue }: G
         {result.correct ? "Correct!" : "Incorrect."}
       </h3>
       {result.gradingExplanation && <p className="grading-explanation">{result.gradingExplanation}</p>}
-      <dl className="lyric-comparison">
-        <div>
-          <dt>Actual lyric</dt>
-          <dd>{result.correctLyric}</dd>
-        </div>
-        <div>
-          <dt>Commonly misheard as</dt>
-          <dd>{result.misheardLyric}</dd>
-        </div>
-      </dl>
-      <div className="reveal-details">
-        <h4>Why it sounds that way</h4>
-        <p>{result.explanation}</p>
-        <h4>Song trivia</h4>
-        <p>{result.trivia}</p>
-      </div>
+      <QuestionDetails details={result} submittedGuess={result.submittedGuess} />
       <button type="button" className="game-button game-continue" onClick={onContinue}>
         {continueLabel}
       </button>

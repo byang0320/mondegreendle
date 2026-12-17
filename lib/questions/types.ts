@@ -7,11 +7,11 @@ export type Question = {
   endSeconds?: number;
   correctLyric: string;
   misheardLyric: string;
-  explanation: string;
-  trivia: string;
-  difficulty?: "easy" | "medium" | "hard";
-  status: "draft" | "published";
+  fairUseArgument: string;
+  funFact: string;
 };
+
+export type QuestionReveal = Pick<Question, "correctLyric" | "misheardLyric" | "fairUseArgument" | "funFact">;
 
 export type PlayerQuestion = Pick<
   Question,

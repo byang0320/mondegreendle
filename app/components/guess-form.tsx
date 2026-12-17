@@ -1,9 +1,9 @@
 import { useRef, useState, type FormEvent } from "react";
-import { emptyGuessMessage, maxGuessLength, type GuessResponse, type GuessResult } from "@/lib/game/guess";
+import { emptyGuessMessage, maxGuessLength, type GuessResponse, type RevealedGuess } from "@/lib/game/guess";
 
 type GuessFormProps = {
   questionId: string;
-  onGraded: (result: GuessResult) => void;
+  onGraded: (result: RevealedGuess) => void;
 };
 
 type FormError = {
@@ -21,7 +21,8 @@ export function GuessForm({ questionId, onGraded }: GuessFormProps) {
     event.preventDefault();
     if (submissionLocked.current) return;
 
-    const guess = String(new FormData(event.currentTarget).get("guess") ?? "").trim();
+    const submittedGuess = String(new FormData(event.currentTarget).get("guess") ?? "");
+    const guess = submittedGuess.trim();
     if (!guess) {
       setError({ message: emptyGuessMessage, invalidField: true });
       inputRef.current?.focus();
@@ -42,7 +43,7 @@ export function GuessForm({ questionId, onGraded }: GuessFormProps) {
       const result: GuessResponse = await response.json();
 
       if (response.ok && !("error" in result)) {
-        onGraded(result);
+        onGraded({ ...result, submittedGuess });
         return;
       }
 

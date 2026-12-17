@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { GuessResult } from "@/lib/game/guess";
+import type { RevealedGuess } from "@/lib/game/guess";
 import { advanceRun, recordGuess, shuffleQuestions, startingLives, startRun } from "@/lib/game/run";
 import type { PlayerQuestion } from "@/lib/questions/types";
 import { GuessForm } from "./guess-form";
@@ -23,7 +23,7 @@ export function Game({ initialQuestions }: { initialQuestions: readonly PlayerQu
     if (lostLife) gameStatusRef.current?.scrollIntoView({ block: "nearest" });
   }, [run, lostLife]);
 
-  function handleGraded(result: GuessResult) {
+  function handleGraded(result: RevealedGuess) {
     hasSubmittedGuess.current = true;
     setRun((current) => recordGuess(current, question.id, result));
   }

@@ -1,5 +1,5 @@
 import type { PlayerQuestion } from "@/lib/questions/types";
-import type { GuessResult } from "./guess";
+import type { RevealedGuess } from "./guess";
 
 export const startingLives = 3;
 
@@ -9,7 +9,7 @@ export type GameRun = {
   lives: number;
 } & (
   | { phase: "guessing" | "game-over" | "completed" }
-  | { phase: "revealed"; result: GuessResult }
+  | { phase: "revealed"; result: RevealedGuess }
 );
 
 export function shuffleQuestions(questions: readonly PlayerQuestion[]): PlayerQuestion[] {
@@ -25,7 +25,7 @@ export function startRun(questions: readonly PlayerQuestion[]): GameRun {
   return { questions, questionIndex: 0, lives: startingLives, phase: "guessing" };
 }
 
-export function recordGuess(run: GameRun, questionId: string, result: GuessResult): GameRun {
+export function recordGuess(run: GameRun, questionId: string, result: RevealedGuess): GameRun {
   if (run.phase !== "guessing" || run.questions[run.questionIndex]?.id !== questionId) {
     return run;
   }
