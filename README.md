@@ -2,8 +2,8 @@ Mondegreendle is a lyric guessing game built with [Next.js](https://nextjs.org).
 
 ## Database setup
 
-1. Create a Neon project. In its **Connect** dialog, select the database and branch this app will use. Copy both the pooled and direct connection strings. Keep the TLS options Neon provides. [Neon connection guide](https://neon.com/docs/connect/connect-from-any-app)
-2. Add the pooled string as `DATABASE_URL` and the direct string as `DIRECT_URL` in `.env.local`. See `.env.example` for the other settings.
+1. Link the checkout to your Neon project and branch with `neon init --services postgres` on first setup, or `neon link` when `neon.ts` already exists. Run `neon deploy` to apply the configuration and pull the branch’s connection strings. [Neon configuration](https://neon.com/docs/reference/neon-ts)
+2. The app uses the pooled `DATABASE_URL` for requests. Prisma migrations use the direct `DATABASE_URL_UNPOOLED`, with `DIRECT_URL` supported for existing manual setups. To configure these manually, use the Neon **Connect** dialog and keep the TLS options in both URLs. See `.env.example` for the other settings. [Neon connection guide](https://neon.com/docs/connect/connect-from-any-app)
 3. From the repository root, install dependencies and apply the initial migration.
 
 ```bash
@@ -30,7 +30,7 @@ Save a question to make it playable in new game runs. The dashboard’s **Previe
 
 ## Deploy on Vercel
 
-1. Apply migrations to the Neon branch that will serve production. Run `npm run db:migrate` with that branch’s direct connection string as `DIRECT_URL`. If you used the production branch in the setup above, the initial migration is already applied. [Prisma migration command](https://www.prisma.io/docs/cli/v7/migrate/deploy)
+1. Apply migrations to the Neon branch that will serve production. Run `npm run db:migrate` with that branch’s direct connection string as `DATABASE_URL_UNPOOLED`. If you used the production branch in the setup above, the initial migration is already applied. [Prisma migration command](https://www.prisma.io/docs/cli/v7/migrate/deploy)
 2. Push the repository to GitHub and import it into Vercel. Use the default Next.js build settings. Add the pooled production `DATABASE_URL`, `ADMIN_PASSCODE`, `ADMIN_SESSION_SECRET`, and `OPENAI_API_KEY` as server-side environment variables for **Production**. Add `OPENAI_MODEL` if you want to override the default. The direct URL is needed on the machine running migrations. [Vercel environment variables](https://vercel.com/docs/environment-variables)
 3. Deploy and open `/admin` on the deployed site to start adding questions. If you add a database to a Vercel Preview environment, use a separate Neon branch and apply migrations there too.
 
