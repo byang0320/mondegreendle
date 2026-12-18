@@ -1,10 +1,35 @@
-Mondegreendle is a lyric guessing game built with [Next.js](https://nextjs.org).
+# Mondegreendle
 
-## Database setup
+Mondegreendle is a lyric guessing game for Yale’s Law, Technology, and Culture course. Players listen to YouTube clips and guess the actual lyric behind a *mondegreen*, or commonly misheard phrase. Each reveal includes a **Fair Use Argument** and a **Fun Fact** for class discussion.
 
-1. Link the checkout to your Neon project and branch with `neon init --services postgres` on first setup, or `neon link` when `neon.ts` already exists. Run `neon deploy` to apply the configuration and pull the branch’s connection strings. [Neon configuration](https://neon.com/docs/reference/neon-ts)
-2. The app uses the pooled `DATABASE_URL` for requests. Prisma migrations use the direct `DATABASE_URL_UNPOOLED`, with `DIRECT_URL` supported for existing manual setups. To configure these manually, use the Neon **Connect** dialog and keep the TLS options in both URLs. See `.env.example` for the other settings. [Neon connection guide](https://neon.com/docs/connect/connect-from-any-app)
-3. From the repository root, install dependencies and apply the initial migration.
+The app uses Next.js with TypeScript, Prisma with Neon PostgreSQL for the question bank, and the OpenAI Responses API for lyric grading. The web app is deployed on Vercel.
+
+## How to play
+
+1. Play or replay the selected clip and submit one guess. Each run starts with three lives and shuffles the question bank without repeats.
+2. After submitting, compare the **Actual lyric**, **Commonly misheard as**, and **You entered** boxes, then read the fair-use argument and fun fact.
+3. An incorrect guess costs one life. The run ends when you run out of lives or finish the bank. Use **Play again** to start over.
+
+## Manage the question bank
+
+Open `/admin` and sign in using the configured passcode. The sign-in page displays the four-digit Yale course-code hint. Use **New Question** to add the song, artist, YouTube URL or video ID, clip start time, optional end time, both lyrics, and the two reveal sections.
+
+Saving opens **Question preview** and makes the song available in new game runs. Play and replay the clip in Preview to check the timestamps and make sure the video allows embedding. Existing questions can be edited or deleted from the dashboard. A fresh database starts with an empty bank. [YouTube player errors](https://developers.google.com/youtube/iframe_api_reference#onError)
+
+## Run locally
+
+Use Node.js 24 and npm. If you are setting up a fresh checkout, copy [`.env.example`](.env.example) to `.env.local` and fill in the values below. Use a Neon development branch if you want local edits to stay separate from production.
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Pooled Neon connection string for app requests. |
+| `DATABASE_URL_UNPOOLED` | Direct connection string for Prisma migrations. `DIRECT_URL` also works as a fallback for existing manual setups. |
+| `ADMIN_PASSCODE` | Any nonblank passcode. Use the four-digit course code to match the hint. |
+| `ADMIN_SESSION_SECRET` | Separate signing secret of at least 32 characters. Generate one with `openssl rand -hex 32`. |
+| `OPENAI_API_KEY` | Enables AI grading for guesses that need it. |
+| `OPENAI_MODEL` | Optional model override. The default is `gpt-6-luna`. |
+
+Get both database URLs for the same branch from Neon’s **Connect** dialog. With the Neon CLI, run `neon link` to select the project and branch, then `neon env pull` to populate `.env.local`. Keep `.env.local` out of Git. [Neon connection guide](https://neon.com/docs/connect/connect-from-any-app) · [Neon environment pull](https://neon.com/docs/cli/env)
 
 ```bash
 npm ci
@@ -12,34 +37,35 @@ npm run db:migrate
 npm run dev
 ```
 
-The migration creates the question table with zero entries. Prisma Client is generated during dependency installation. Open [the local game](http://localhost:3000) or [the local admin dashboard](http://localhost:3000/admin).
+`npm ci` generates Prisma Client through `postinstall`. `npm run db:migrate` applies pending migrations to the branch in `DATABASE_URL_UNPOOLED`. Open [the local game](http://localhost:3000) or [the local admin dashboard](http://localhost:3000/admin).
 
 ## Lyric grading
 
-Create `.env.local` using `.env.example` as a template. Set `OPENAI_API_KEY` to your API key and restart the development server. `OPENAI_MODEL` is optional and defaults to `gpt-6-luna`. Overrides must support the Responses API, Structured Outputs, and reasoning effort `none`.
-
-For Vercel, add the same values as server-side environment variables. Keep the API key in `.env.local` or the deployment environment.
-
 Normalized exact matches and known mishearings are checked locally. Other guesses use OpenAI, with local full-lyric matching when the key is absent or rejected. The local check ignores formatting and expands common contractions. Other service errors and timeouts let players retry with their life and attempt intact.
 
-## Admin dashboard
+Model overrides must support the Responses API, Structured Outputs, and reasoning effort `none`.
 
-Set `ADMIN_PASSCODE` and `ADMIN_SESSION_SECRET` in `.env.local`. `ADMIN_PASSCODE` accepts any nonblank value in development and production. The sign-in form displays the four-digit Yale course-code hint in both environments. Generate the separate session secret with `openssl rand -hex 32`. Restart the dev server after changing either value. Sessions expire after eight hours.
+## Deploy and update on Vercel
 
-Save a question to make it playable in new game runs. The dashboard’s **Preview** link shows the saved clip and answer reveal.
+The production Neon branch already has the initial migration. For a new Vercel project, import the GitHub repository and use these settings. [Vercel build settings](https://vercel.com/docs/builds/configure-a-build) · [Vercel Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
 
-## Deploy on Vercel
+| Setting | Value |
+| --- | --- |
+| Framework preset | Next.js |
+| Root directory | Repository root (`./`) |
+| Production branch | `main` |
+| Node.js version | `24.x` |
+| Install command | `npm ci` |
+| Build command | Next.js preset default, which runs `npm run build` |
+| Output directory | Next.js preset default with the override off |
 
-1. Apply migrations to the Neon branch that will serve production. Run `npm run db:migrate` with that branch’s direct connection string as `DATABASE_URL_UNPOOLED`. If you used the production branch in the setup above, the initial migration is already applied. [Prisma migration command](https://www.prisma.io/docs/cli/v7/migrate/deploy)
-2. Push the repository to GitHub and import it into Vercel. Use the default Next.js build settings. Add the pooled production `DATABASE_URL`, `ADMIN_PASSCODE`, `ADMIN_SESSION_SECRET`, and `OPENAI_API_KEY` as server-side environment variables for **Production**. Add `OPENAI_MODEL` if you want to override the default. The direct URL is needed on the machine running migrations. [Vercel environment variables](https://vercel.com/docs/environment-variables)
-3. Deploy and open `/admin` on the deployed site to start adding questions. If you add a database to a Vercel Preview environment, use a separate Neon branch and apply migrations there too.
+Set `DATABASE_URL` to the production branch’s pooled URL. Set `ADMIN_PASSCODE`, `ADMIN_SESSION_SECRET`, and `OPENAI_API_KEY` in the **Production** environment. Keep the direct database URL on the machine that applies migrations. If you configure the Preview environment, give it a separate Neon branch. [Vercel environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables)
 
-Apply any future Prisma migrations before deploying code that depends on them. A normal deployment generates the client and builds the app. Question data stays in Neon across deployments.
+For future changes:
 
-Before sharing the public link, add a Vercel Firewall rate limit for `POST /api/guess`, the endpoint that can call the paid OpenAI API. Choose a per-IP limit that leaves room for players sharing a campus network. [Vercel rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)
+- Push or merge code to `main` to trigger a production deployment. Other branches create preview deployments by default. [Vercel Git deployments](https://vercel.com/docs/git#production-branch)
+- Redeploy after editing Vercel environment variables. [Vercel environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables)
+- Apply new Prisma migrations to the production Neon branch with `npm run db:migrate` before pushing code that requires the new schema. [Prisma migration command](https://www.prisma.io/docs/cli/v7/migrate/deploy)
+- Add and edit songs through `/admin`. Question data stays in Neon across deployments.
 
-## First deployment check
-
-1. Open `/admin` on Vercel and sign in with the production passcode. The bank starts empty.
-2. Save a real question, then play and replay its clip in **Preview**. Test the timestamps there, since YouTube playback can depend on the recording and embedding permissions. [YouTube player errors](https://developers.google.com/youtube/iframe_api_reference#onError)
-3. Open `/` in a private window. Try an exact guess and a close rewording to check both grading paths. Confirm the reveal and restart work, and that `/admin` prompts you to sign in.
+After deploying, preview one real clip in `/admin` and play a round from the production URL. Try an exact guess and a close rewording to check both grading paths. Before sharing a public URL, set a Vercel Firewall rate limit for `POST /api/guess`, which can call the paid OpenAI API. [Vercel rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)

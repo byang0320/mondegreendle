@@ -32,7 +32,7 @@ export function Game({ initialQuestions }: { initialQuestions: readonly PlayerQu
     const gameOver = run.phase === "game-over";
     return (
       <section className="question-card">
-        <h2 ref={headingRef} tabIndex={-1}>{gameOver ? "Game over" : "Bank complete"}</h2>
+        <h2 ref={headingRef} tabIndex={-1}>{gameOver ? "Game over!" : "Bank complete!"}</h2>
         <p>{gameOver ? "You used all three lives." : "You answered every question in the bank."}</p>
         <button
           type="button"
