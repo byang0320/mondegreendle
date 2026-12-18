@@ -34,8 +34,8 @@ yarn-error.log*
 .env*
 !.env.example
 
-# Local question bank
-/.mondegreendle/
+# Prisma client generated during install
+/generated/prisma/
 
 # vercel
 .vercel

@@ -20,7 +20,10 @@ export async function POST(request: Request) {
     );
   }
 
-  const question = await findQuestion(payload.questionId);
+  const question = await findQuestion(payload.questionId).catch(() => null);
+  if (question === null) {
+    return Response.json({ error: "The question bank is temporarily unavailable. Try again." }, { status: 503 });
+  }
   if (!question) {
     return Response.json({ error: "This question is unavailable. Refresh to start a new run." }, { status: 404 });
   }

@@ -40,7 +40,9 @@ export function GuessForm({ questionId, onGraded }: GuessFormProps) {
         body: JSON.stringify({ questionId, guess }),
         signal: AbortSignal.timeout(15_000),
       });
-      const result: GuessResponse = await response.json();
+      const result: GuessResponse = response.status === 429
+        ? { error: "Too many guesses. Wait a moment and try again." }
+        : await response.json();
 
       if (response.ok && !("error" in result)) {
         onGraded({ ...result, submittedGuess });

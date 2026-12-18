@@ -1,22 +1,18 @@
 Mondegreendle is a lyric guessing game built with [Next.js](https://nextjs.org).
 
-## Getting Started
+## Database setup
 
-First, run the development server:
+1. Create a Neon project. In its **Connect** dialog, select the database and branch this app will use. Copy both the pooled and direct connection strings. Keep the TLS options Neon provides. [Neon connection guide](https://neon.com/docs/connect/connect-from-any-app)
+2. Add the pooled string as `DATABASE_URL` and the direct string as `DIRECT_URL` in `.env.local`. See `.env.example` for the other settings.
+3. From the repository root, install dependencies and apply the initial migration.
 
 ```bash
+npm ci
+npm run db:migrate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The migration creates the question table with zero entries. Prisma Client is generated during dependency installation. Open [the local game](http://localhost:3000) or [the local admin dashboard](http://localhost:3000/admin).
 
 ## Lyric grading
 
@@ -24,29 +20,26 @@ Create `.env.local` using `.env.example` as a template. Set `OPENAI_API_KEY` to 
 
 For Vercel, add the same values as server-side environment variables. Keep the API key in `.env.local` or the deployment environment.
 
-Normalized exact matches and known mishearings work without a key. Other guesses use OpenAI. If OpenAI rejects the key, the game checks the full lyric using local text matching that ignores formatting and expands common contractions. Other service errors and timeouts let players retry with their life and attempt intact.
+Normalized exact matches and known mishearings are checked locally. Other guesses use OpenAI, with local full-lyric matching when the key is absent or rejected. The local check ignores formatting and expands common contractions. Other service errors and timeouts let players retry with their life and attempt intact.
 
 ## Admin dashboard
 
-Set `ADMIN_PASSCODE` to a passcode you choose and `ADMIN_SESSION_SECRET` to a random secret of at least 32 characters in `.env.local`. You can generate a session secret with `openssl rand -hex 32`. Restart the dev server and visit `/admin` to sign in. Sessions expire after eight hours.
+Set `ADMIN_PASSCODE` and `ADMIN_SESSION_SECRET` in `.env.local`. `ADMIN_PASSCODE` accepts any nonblank value in development and production. The sign-in form displays the four-digit Yale course-code hint in both environments. Generate the separate session secret with `openssl rand -hex 32`. Restart the dev server after changing either value. Sessions expire after eight hours.
 
 Save a question to make it playable in new game runs. The dashboard’s **Preview** link shows the saved clip and answer reveal.
 
-The first edit copies the bundled sample questions to `.mondegreendle/questions.json`, which Git ignores. Set `QUESTION_BANK_PATH` if you need another writable path for a local Node.js instance. Keep a copy of the JSON file if you want to preserve your edits outside this checkout.
-
-The local JSON store is intended for one Node.js instance. Durable question edits on Vercel require a persistent storage service. [Vercel file system support](https://vercel.com/docs/functions/runtimes#file-system-support)
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Apply migrations to the Neon branch that will serve production. Run `npm run db:migrate` with that branch’s direct connection string as `DIRECT_URL`. If you used the production branch in the setup above, the initial migration is already applied. [Prisma migration command](https://www.prisma.io/docs/cli/v7/migrate/deploy)
+2. Push the repository to GitHub and import it into Vercel. Use the default Next.js build settings. Add the pooled production `DATABASE_URL`, `ADMIN_PASSCODE`, `ADMIN_SESSION_SECRET`, and `OPENAI_API_KEY` as server-side environment variables for **Production**. Add `OPENAI_MODEL` if you want to override the default. The direct URL is needed on the machine running migrations. [Vercel environment variables](https://vercel.com/docs/environment-variables)
+3. Deploy and open `/admin` on the deployed site to start adding questions. If you add a database to a Vercel Preview environment, use a separate Neon branch and apply migrations there too.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Apply any future Prisma migrations before deploying code that depends on them. A normal deployment generates the client and builds the app. Question data stays in Neon across deployments.
+
+Before sharing the public link, add a Vercel Firewall rate limit for `POST /api/guess`, the endpoint that can call the paid OpenAI API. Choose a per-IP limit that leaves room for players sharing a campus network. [Vercel rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)
+
+## First deployment check
+
+1. Open `/admin` on Vercel and sign in with the production passcode. The bank starts empty.
+2. Save a real question, then play and replay its clip in **Preview**. Test the timestamps there, since YouTube playback can depend on the recording and embedding permissions. [YouTube player errors](https://developers.google.com/youtube/iframe_api_reference#onError)
+3. Open `/` in a private window. Try an exact guess and a close rewording to check both grading paths. Confirm the reveal and restart work, and that `/admin` prompts you to sign in.

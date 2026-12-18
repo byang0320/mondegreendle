@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Question {
+  id              String   @id @default(uuid())
+  songTitle       String   @map("song_title")
+  artist          String
+  youtubeVideoId  String?  @map("youtube_video_id")
+  startSeconds    Float    @map("start_seconds")
+  endSeconds      Float?   @map("end_seconds")
+  correctLyric    String   @map("correct_lyric")
+  misheardLyric   String   @map("misheard_lyric")
+  fairUseArgument String   @map("fair_use_argument")
+  funFact         String   @map("fun_fact")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@map("questions")
+}

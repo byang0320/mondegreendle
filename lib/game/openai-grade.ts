@@ -42,7 +42,7 @@ export class LyricEvaluationError extends Error {
 
 export class LyricAuthenticationError extends LyricEvaluationError {
   constructor() {
-    super("OpenAI rejected the configured API key.");
+    super("The OpenAI API key is missing or was rejected.");
   }
 }
 
@@ -72,9 +72,7 @@ function readVerdict(payload: ResponsesPayload): LyricVerdict {
 
 export async function evaluateLyric(guess: string, expectedLyric: string): Promise<LyricVerdict> {
   const apiKey = process.env.OPENAI_API_KEY?.trim();
-  if (!apiKey) {
-    throw new LyricEvaluationError("Lyric checking is unavailable. The server needs an OpenAI API key.");
-  }
+  if (!apiKey) throw new LyricAuthenticationError();
 
   const signal = AbortSignal.timeout(evaluationTimeoutMs);
   try {

@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 
 const cookieName = "mondegreendle-admin";
 const sessionAgeMs = 8 * 60 * 60 * 1_000;
+export const adminConfigurationMessage = "Set the admin passcode and a session secret of at least 32 characters to enable sign-in.";
 
 function adminCredentials() {
   const passcode = process.env.ADMIN_PASSCODE;

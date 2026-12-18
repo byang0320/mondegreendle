@@ -7,7 +7,16 @@ import { Game } from "./components/game";
 
 async function LoadGame() {
   await connection();
-  const questions = await listPlayerQuestions();
+  const questions = await listPlayerQuestions().catch(() => null);
+
+  if (questions === null) {
+    return (
+      <section className="question-card">
+        <h2>Question bank unavailable</h2>
+        <p>Refresh to try again.</p>
+      </section>
+    );
+  }
 
   if (questions.length === 0) {
     return (

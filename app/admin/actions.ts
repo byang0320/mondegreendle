@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { QuestionFormState } from "@/lib/admin/question-form";
-import { clearAdminSession, isAdminConfigured, requireAdmin, signInAdmin } from "@/lib/admin/session";
+import { adminConfigurationMessage, clearAdminSession, isAdminConfigured, requireAdmin, signInAdmin } from "@/lib/admin/session";
 import { validateQuestion } from "@/lib/admin/validate-question";
 import { createQuestion, deleteQuestion, updateQuestion } from "@/lib/questions/repository";
 
@@ -11,7 +11,7 @@ type LoginState = { error?: string; invalidPasscode?: boolean };
 type DeleteState = { error?: string };
 
 export async function loginAdmin(_state: LoginState, formData: FormData): Promise<LoginState> {
-  if (!isAdminConfigured()) return { error: "Set the admin passcode and session secret to enable sign-in." };
+  if (!isAdminConfigured()) return { error: adminConfigurationMessage };
 
   const passcode = formData.get("passcode");
   if (typeof passcode !== "string" || !passcode) {
@@ -54,7 +54,7 @@ export async function saveAdminQuestion(
       savedId = id;
     }
   } catch {
-    return { ...state, error: "Could not save the question. Check that the question bank is writable." };
+    return { ...state, error: "Could not save the question. Check the database connection and try again." };
   }
 
   refreshQuestionPages();
@@ -66,7 +66,7 @@ export async function deleteAdminQuestion(id: string): Promise<DeleteState> {
   try {
     await deleteQuestion(id);
   } catch {
-    return { error: "Could not delete the question. Check that the question bank is writable." };
+    return { error: "Could not delete the question. Check the database connection and try again." };
   }
 
   refreshQuestionPages();

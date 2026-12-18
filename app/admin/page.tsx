@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { hasAdminSession, isAdminConfigured } from "@/lib/admin/session";
+import { adminConfigurationMessage, hasAdminSession, isAdminConfigured } from "@/lib/admin/session";
 import { listQuestions } from "@/lib/questions/repository";
 import { logoutAdmin } from "./actions";
 import { LoginForm } from "./login-form";
@@ -21,13 +21,13 @@ export default async function AdminPage() {
         {isAdminConfigured() ? (
           <LoginForm />
         ) : (
-          <p>Set the admin passcode and session secret to enable sign-in.</p>
+          <p>{adminConfigurationMessage}</p>
         )}
       </div>
     );
   }
 
-  const questions = await listQuestions();
+  const questions = await listQuestions().catch(() => null);
   return (
     <>
       <form action={logoutAdmin}>
@@ -40,7 +40,9 @@ export default async function AdminPage() {
         </div>
         <Link className="game-button admin-button-link" href="/admin/new">New Question</Link>
       </header>
-      {questions.length === 0 ? (
+      {questions === null ? (
+        <p role="alert">Could not load the question bank. Check the database connection and refresh.</p>
+      ) : questions.length === 0 ? (
         <p>The question bank is empty.</p>
       ) : (
         <ul className="admin-question-list">
