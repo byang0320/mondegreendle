@@ -30,15 +30,17 @@ export default async function AdminPage() {
   const questions = await listQuestions().catch(() => null);
   return (
     <>
-      <form action={logoutAdmin}>
-        <button type="submit" className="corner-button">Sign Out</button>
-      </form>
       <header className="page-header admin-header admin-header-with-back-link">
         <div>
           <h1>Question Bank</h1>
           {backToGameLink}
         </div>
-        <Link className="game-button admin-button-link" href="/admin/new">New Question</Link>
+        <div className="admin-actions">
+          <Link className="game-button admin-button-link" href="/admin/new">New Question</Link>
+          <form action={logoutAdmin}>
+            <button type="submit" className="game-button button-secondary">Sign Out</button>
+          </form>
+        </div>
       </header>
       {questions === null ? (
         <p role="alert">Could not load the question bank. Check the database connection and refresh.</p>

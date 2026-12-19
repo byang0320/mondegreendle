@@ -11,9 +11,9 @@ type QuestionCardProps = {
 export function QuestionCard({ question, headingRef, children }: QuestionCardProps) {
   return (
     <section className="question-card game-question">
-      <header>
+      <header className="track-header">
         <h2 ref={headingRef} tabIndex={-1}>{question.songTitle}</h2>
-        <p>{question.artist}</p>
+        {question.artist && <p>{question.artist}</p>}
       </header>
 
       {question.youtubeVideoId ? (
@@ -24,7 +24,7 @@ export function QuestionCard({ question, headingRef, children }: QuestionCardPro
           endSeconds={question.endSeconds}
         />
       ) : (
-        <p>No video is available for this question.</p>
+        <p className="track-unavailable">No video is available for this question.</p>
       )}
 
       {children}

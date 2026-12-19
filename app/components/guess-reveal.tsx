@@ -18,12 +18,13 @@ export function GuessReveal({ result, headingRef, continueLabel, onContinue }: G
         tabIndex={-1}
         className={result.correct ? "guess-correct" : "guess-error"}
       >
+        <span aria-hidden="true">{result.correct ? "✓" : "×"}</span>
         {result.correct ? "Correct!" : "Incorrect."}
       </h3>
       {result.gradingExplanation && <p className="grading-explanation">{result.gradingExplanation}</p>}
       <QuestionDetails details={result} submittedGuess={result.submittedGuess} />
       <button type="button" className="game-button game-continue" onClick={onContinue}>
-        {continueLabel}
+        {continueLabel} <span aria-hidden="true">→</span>
       </button>
     </section>
   );

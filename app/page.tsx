@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { shuffleQuestions } from "@/lib/game/run";
 import { listPlayerQuestions } from "@/lib/questions/repository";
 import { Game } from "./components/game";
+import { HowToPlay } from "./components/how-to-play";
 
 async function LoadGame() {
   await connection();
@@ -11,7 +12,8 @@ async function LoadGame() {
 
   if (questions === null) {
     return (
-      <section className="question-card">
+      <section className="question-card game-end">
+        <span className="record-mark" aria-hidden="true" />
         <h2>Question Bank Unavailable</h2>
         <p>Refresh to try again.</p>
       </section>
@@ -20,7 +22,8 @@ async function LoadGame() {
 
   if (questions.length === 0) {
     return (
-      <section className="question-card">
+      <section className="question-card game-end">
+        <span className="record-mark" aria-hidden="true" />
         <h2>No Questions Available</h2>
         <p>Check back when a question has been added.</p>
       </section>
@@ -33,21 +36,30 @@ async function LoadGame() {
 export default function Home() {
   return (
     <>
-      <Link href="/admin" className="corner-button">
-        Admin
+      <HowToPlay />
+      <Link href="/admin" className="page-shortcut admin-shortcut">
+        Admin <span aria-hidden="true">↗</span>
       </Link>
-      <main className="page game-page">
-        <header className="page-header">
-          <h1>Mondegreendle</h1>
-          <p>
-            Listen to a song clip and guess what the singer actually said.
-          </p>
-        </header>
+      <div className="site-shell home-shell">
+        <div className="game-scroll">
+          <main className="page game-page" tabIndex={0}>
+            <header className="game-masthead">
+              <h1>Monde<em>green</em>dle</h1>
+              <p className="game-intro">Listen to the clip. Guess the real lyric.</p>
+            </header>
 
-        <Suspense fallback={<p role="status">Loading the question bank…</p>}>
-          <LoadGame />
-        </Suspense>
-      </main>
+            <Suspense fallback={
+              <div className="question-card game-end">
+                <span className="record-mark" aria-hidden="true" />
+                <p role="status">Loading the question bank…</p>
+              </div>
+            }>
+              <LoadGame />
+            </Suspense>
+          </main>
+          <footer className="site-footer">A final project for Law, Technology, and Culture at Yale University, made by Brandon Yang and Robert DeForest</footer>
+        </div>
+      </div>
     </>
   );
 }

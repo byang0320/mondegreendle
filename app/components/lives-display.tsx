@@ -17,7 +17,7 @@ export function LivesDisplay({ remaining, total, lostLife }: LivesDisplayProps) 
         {Array.from({ length: total }, (_, index) => {
           const shattering = lostLife && index === remaining;
           return (
-            <span className="life-heart" key={index}>
+            <span className="life-heart" data-remaining={index < remaining} key={index}>
               <span className={shattering ? "life-heart-lost" : undefined}>
                 {index < remaining ? "♥" : "♡"}
               </span>

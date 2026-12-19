@@ -31,7 +31,7 @@ export function Game({ initialQuestions }: { initialQuestions: readonly PlayerQu
   if (run.phase === "game-over" || run.phase === "completed") {
     const gameOver = run.phase === "game-over";
     return (
-      <section className="question-card">
+      <section className="question-card game-end">
         <h2 ref={headingRef} tabIndex={-1}>{gameOver ? "Game Over!" : "Bank Complete!"}</h2>
         <p>{gameOver ? "You used all three lives." : "You answered every question in the bank."}</p>
         <button
@@ -46,9 +46,12 @@ export function Game({ initialQuestions }: { initialQuestions: readonly PlayerQu
   }
 
   return (
-    <>
+    <div className="game-board">
       <div className="game-status" ref={gameStatusRef}>
-        <p>Question {run.questionIndex + 1} of {run.questions.length}</p>
+        <div className="game-progress">
+          <p>Question <strong>{run.questionIndex + 1}</strong> of {run.questions.length}</p>
+          <progress aria-hidden="true" value={run.questionIndex + 1} max={run.questions.length} />
+        </div>
         <LivesDisplay remaining={run.lives} total={startingLives} lostLife={lostLife} />
       </div>
       <QuestionCard
@@ -67,6 +70,6 @@ export function Game({ initialQuestions }: { initialQuestions: readonly PlayerQu
           <GuessForm questionId={question.id} onGraded={handleGraded} />
         )}
       </QuestionCard>
-    </>
+    </div>
   );
 }

@@ -135,8 +135,18 @@ export function YouTubeClip({ videoId, title, startSeconds, endSeconds }: YouTub
   }
 
   return (
-    <div className="youtube-clip">
-      <div className="youtube-frame" ref={containerRef} />
+    <div className="youtube-clip" data-playback={playback}>
+      <div className="clip-stage">
+        <div className="youtube-frame" ref={containerRef} />
+        {(playback === "loading" || playback === "error") && (
+          <div className="clip-sleeve">
+            <span className="clip-record" aria-hidden="true" />
+            <p role="status">
+              {playback === "loading" ? "Loading the YouTube clip…" : "The embedded clip is unavailable."}
+            </p>
+          </div>
+        )}
+      </div>
       <div className="clip-controls">
         <button
           type="button"
@@ -144,6 +154,7 @@ export function YouTubeClip({ videoId, title, startSeconds, endSeconds }: YouTub
           onClick={togglePlayback}
           disabled={!canTogglePlayback}
         >
+          <span className={active ? "pause-icon" : "play-icon"} aria-hidden="true" />
           {active ? "Pause Clip" : "Play Clip"}
         </button>
         <button
@@ -152,25 +163,21 @@ export function YouTubeClip({ videoId, title, startSeconds, endSeconds }: YouTub
           onClick={replay}
           disabled={!canReplay}
         >
-          Replay Clip
+          <span className="replay-icon" aria-hidden="true">↻</span> Replay Clip
         </button>
       </div>
-      {playback === "loading" && <p role="status">Loading the YouTube clip…</p>}
       {playbackBlocked && <p role="status">Press play inside the video to start the clip.</p>}
       {playback === "error" && (
-        <>
-          <p role="status">The embedded clip is unavailable.</p>
-          <div className="clip-recovery">
-            <button type="button" className="game-button" onClick={retry}>Retry Clip</button>
-            <a
-              href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&t=${Math.floor(startSeconds)}s`}
-              target="_blank"
-              rel="noopener"
-            >
-              Open on YouTube
-            </a>
-          </div>
-        </>
+        <div className="clip-recovery">
+          <button type="button" className="game-button" onClick={retry}>Retry Clip</button>
+          <a
+            href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&t=${Math.floor(startSeconds)}s`}
+            target="_blank"
+            rel="noopener"
+          >
+            Open on YouTube <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       )}
     </div>
   );
