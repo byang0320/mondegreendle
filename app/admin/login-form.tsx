@@ -9,7 +9,7 @@ export function LoginForm() {
   return (
     <form action={action} className="admin-form question-card" noValidate>
       <div className="admin-field">
-        <label htmlFor="admin-passcode">Admin passcode</label>
+        <label htmlFor="admin-passcode">Admin Passcode</label>
         <input
           id="admin-passcode"
           name="passcode"
@@ -26,7 +26,7 @@ export function LoginForm() {
         {state.error && <span id="admin-passcode-error" className="form-field-error" role="alert">{state.error}</span>}
       </div>
       <button type="submit" className="game-button" disabled={pending}>
-        {pending ? "Signing in…" : "Sign in"}
+        {pending ? "Signing In…" : "Sign In"}
       </button>
     </form>
   );

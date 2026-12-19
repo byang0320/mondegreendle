@@ -17,7 +17,7 @@ export default async function EditQuestionPage({ params }: { params: Promise<{ i
     <>
       <header className="page-header admin-header-with-back-link question-page-header">
         <div>
-          <h1>Edit question</h1>
+          <h1>Edit Question</h1>
           <Link className="admin-back-link" href="/admin">
             <span aria-hidden="true">⟵</span> Question Bank
           </Link>

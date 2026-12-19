@@ -15,7 +15,7 @@ export default async function AdminPage() {
     return (
       <div className="admin-sign-in">
         <header className="page-header admin-header-with-back-link">
-          <h1>Admin sign-in</h1>
+          <h1>Admin Sign-In</h1>
           {backToGameLink}
         </header>
         {isAdminConfigured() ? (

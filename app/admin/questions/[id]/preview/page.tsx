@@ -15,12 +15,12 @@ export default async function PreviewQuestionPage({ params }: { params: Promise<
     <>
       <header className="page-header admin-header-with-back-link question-page-header">
         <div>
-          <h1>Question preview</h1>
+          <h1>Question Preview</h1>
           <Link className="admin-back-link" href="/admin">
             <span aria-hidden="true">⟵</span> Question Bank
           </Link>
         </div>
-        <Link href={`/admin/questions/${id}/edit`}>Edit question</Link>
+        <Link href={`/admin/questions/${id}/edit`}>Edit Question</Link>
       </header>
       <QuestionCard question={question}>
         {question.youtubeVideoId && (
@@ -30,7 +30,7 @@ export default async function PreviewQuestionPage({ params }: { params: Promise<
           </p>
         )}
         <section className="guess-result">
-          <h3>Answer reveal</h3>
+          <h3>Answer Reveal</h3>
           <QuestionDetails details={question} />
         </section>
       </QuestionCard>

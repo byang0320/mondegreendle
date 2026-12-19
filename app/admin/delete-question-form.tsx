@@ -8,12 +8,12 @@ export function DeleteQuestionForm({ id }: { id: string }) {
 
   return (
     <details className="question-card admin-delete">
-      <summary>Delete question</summary>
+      <summary>Delete Question</summary>
       <form action={action} className="admin-form">
         <p>Permanently remove this question from the bank.</p>
         {state.error && <span className="form-field-error" role="alert">{state.error}</span>}
         <button type="submit" className="game-button admin-danger" disabled={pending}>
-          {pending ? "Deleting…" : "Delete permanently"}
+          {pending ? "Deleting…" : "Delete Permanently"}
         </button>
       </form>
     </details>

@@ -7,14 +7,14 @@ The app uses Next.js with TypeScript, Prisma with Neon PostgreSQL for the questi
 ## How to play
 
 1. Play or replay the selected clip and submit one guess. Each run starts with three lives and shuffles the question bank without repeats.
-2. After submitting, compare the **Actual lyric**, **Commonly misheard as**, and **You entered** boxes, then read the fair-use argument and fun fact.
-3. An incorrect guess costs one life. The run ends when you run out of lives or finish the bank. Use **Play again** to start over.
+2. After submitting, compare the **Actual Lyric**, **Commonly Misheard As**, and **You Entered** boxes, then read the fair-use argument and fun fact.
+3. An incorrect guess costs one life. The run ends when you run out of lives or finish the bank. Use **Play Again** to start over.
 
 ## Manage the question bank
 
 Open `/admin` and sign in using the configured passcode. The sign-in page displays the four-digit Yale course-code hint. Use **New Question** to add the song, artist, YouTube URL or video ID, clip start time, optional end time, both lyrics, and the two reveal sections.
 
-Saving opens **Question preview** and makes the song available in new game runs. Play and replay the clip in Preview to check the timestamps and make sure the video allows embedding. Existing questions can be edited or deleted from the dashboard. A fresh database starts with an empty bank. [YouTube player errors](https://developers.google.com/youtube/iframe_api_reference#onError)
+Saving opens **Question Preview** and makes the song available in new game runs. Play and replay the clip in Preview to check the timestamps and make sure the video allows embedding. Existing questions can be edited or deleted from the dashboard. A fresh database starts with an empty bank. [YouTube player errors](https://developers.google.com/youtube/iframe_api_reference#onError)
 
 ## Run locally
 

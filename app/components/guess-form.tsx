@@ -72,6 +72,7 @@ export function GuessForm({ questionId, onGraded }: GuessFormProps) {
             id="lyric-guess"
             name="guess"
             type="text"
+            placeholder="Type your answer here..."
             maxLength={maxGuessLength}
             aria-invalid={error?.invalidField || undefined}
             aria-describedby={error ? "guess-error" : undefined}
@@ -85,7 +86,7 @@ export function GuessForm({ questionId, onGraded }: GuessFormProps) {
           )}
         </div>
         <button type="submit" className="game-button" disabled={pending}>
-          {pending ? "Checking…" : "Submit guess"}
+          {pending ? "Checking…" : "Submit Guess"}
         </button>
       </div>
     </form>

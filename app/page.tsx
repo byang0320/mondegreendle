@@ -12,7 +12,7 @@ async function LoadGame() {
   if (questions === null) {
     return (
       <section className="question-card">
-        <h2>Question bank unavailable</h2>
+        <h2>Question Bank Unavailable</h2>
         <p>Refresh to try again.</p>
       </section>
     );
@@ -21,7 +21,7 @@ async function LoadGame() {
   if (questions.length === 0) {
     return (
       <section className="question-card">
-        <h2>No questions available</h2>
+        <h2>No Questions Available</h2>
         <p>Check back when a question has been added.</p>
       </section>
     );

@@ -58,7 +58,7 @@ export function YouTubeClip({ videoId, title, startSeconds, endSeconds }: YouTub
 
       // YouTube owns this frame and removes it when its player is destroyed.
       const iframe = document.createElement("iframe");
-      iframe.title = `${title} — YouTube clip`;
+      iframe.title = `${title} — YouTube Clip`;
       iframe.src = youtubeEmbedUrl(clip, window.location.origin);
       iframe.allow = "autoplay; encrypted-media; picture-in-picture";
       iframe.allowFullscreen = true;
@@ -144,7 +144,7 @@ export function YouTubeClip({ videoId, title, startSeconds, endSeconds }: YouTub
           onClick={togglePlayback}
           disabled={!canTogglePlayback}
         >
-          {active ? "Pause clip" : "Play clip"}
+          {active ? "Pause Clip" : "Play Clip"}
         </button>
         <button
           type="button"
@@ -152,7 +152,7 @@ export function YouTubeClip({ videoId, title, startSeconds, endSeconds }: YouTub
           onClick={replay}
           disabled={!canReplay}
         >
-          Replay clip
+          Replay Clip
         </button>
       </div>
       {playback === "loading" && <p role="status">Loading the YouTube clip…</p>}
@@ -161,7 +161,7 @@ export function YouTubeClip({ videoId, title, startSeconds, endSeconds }: YouTub
         <>
           <p role="status">The embedded clip is unavailable.</p>
           <div className="clip-recovery">
-            <button type="button" className="game-button" onClick={retry}>Retry clip</button>
+            <button type="button" className="game-button" onClick={retry}>Retry Clip</button>
             <a
               href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&t=${Math.floor(startSeconds)}s`}
               target="_blank"

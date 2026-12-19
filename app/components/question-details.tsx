@@ -10,16 +10,16 @@ export function QuestionDetails({ details, submittedGuess }: { details: Question
     <>
       <dl className="lyric-comparison">
         <div>
-          <dt>Actual lyric</dt>
+          <dt>Actual Lyric</dt>
           <dd>{details.correctLyric || "—"}</dd>
         </div>
         <div>
-          <dt>Commonly misheard as</dt>
+          <dt>Commonly Misheard As</dt>
           <dd>{details.misheardLyric || "—"}</dd>
         </div>
         {submittedGuess !== undefined && (
           <div>
-            <dt>You entered</dt>
+            <dt>You Entered</dt>
             <dd>{submittedGuess}</dd>
           </div>
         )}

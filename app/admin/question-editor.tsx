@@ -6,13 +6,13 @@ import type { Question } from "@/lib/questions/types";
 import { saveAdminQuestion } from "./actions";
 
 const textFields = [
-  { name: "songTitle", label: "Song title" },
+  { name: "songTitle", label: "Song Title" },
   { name: "artist", label: "Artist" },
-  { name: "youtube", label: "YouTube URL or video ID" },
-  { name: "start", label: "Start time (seconds or m:ss)" },
-  { name: "end", label: "End time (optional)" },
-  { name: "correctLyric", label: "Actual lyric", multiline: true },
-  { name: "misheardLyric", label: "Misheard lyric", multiline: true },
+  { name: "youtube", label: "YouTube URL or Video ID" },
+  { name: "start", label: "Start Time (Seconds or m:ss)" },
+  { name: "end", label: "End Time (Optional)" },
+  { name: "correctLyric", label: "Actual Lyric", multiline: true },
+  { name: "misheardLyric", label: "Misheard Lyric", multiline: true },
   { name: "fairUseArgument", label: "Fair Use Argument", multiline: true },
   { name: "funFact", label: "Fun Fact", multiline: true },
 ] satisfies { name: QuestionField; label: string; multiline?: boolean }[];
@@ -74,7 +74,7 @@ export function QuestionEditor({ question }: { question?: Question }) {
       </fieldset>
       {state.error && <span className="form-field-error" role="alert">{state.error}</span>}
       <button type="submit" className="game-button" disabled={pending}>
-        {pending ? "Saving…" : "Save question"}
+        {pending ? "Saving…" : "Save Question"}
       </button>
     </form>
   );
