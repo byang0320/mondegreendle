@@ -86,7 +86,7 @@ button {
   height: 100lvh;
   background:
     linear-gradient(180deg, #0d271973, transparent 24%, transparent 76%, #0d27194d),
-    var(--landscape) center bottom / cover no-repeat;
+    var(--landscape) center center / cover no-repeat;
   content: "";
   pointer-events: none;
 }
