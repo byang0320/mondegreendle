@@ -723,6 +723,10 @@ button {
   font-size: clamp(1.375rem, 4cqi, 1.875rem);
 }
 
+.guess-result h3[tabindex="-1"]:focus {
+  outline: none;
+}
+
 .guess-result h3 > span {
   display: grid;
   flex: 0 0 auto;
