@@ -20,7 +20,7 @@
   --radius-panel: 0.875rem;
   --radius-control: 0.375rem;
   --shadow-panel: 0 0 0 4px #e8e1b326, 0 1rem 3rem #071d1666;
-  --landscape: url("/green-engraving.webp");
+  --landscape: url("/green-engraving-fixed.webp");
 }
 
 *, *::before, *::after {
@@ -1000,7 +1000,7 @@ button {
 
 @media (max-width: 44rem) {
   .clip-sleeve {
-    --landscape: url("/green-engraving-small.webp");
+    --landscape: url("/green-engraving-fixed-small.webp");
   }
 }
 
