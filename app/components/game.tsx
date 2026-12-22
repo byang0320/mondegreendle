@@ -45,12 +45,28 @@ export function Game({ initialQuestions }: { initialQuestions: readonly PlayerQu
     );
   }
 
+  const questionCount = run.questions.length;
+  const nextPhase = run.phase === "revealed" ? advanceRun(run).phase : undefined;
+  const completedQuestions = run.questionIndex + (nextPhase === "completed" ? 1 : 0);
+
   return (
     <div className="game-board">
       <div className="game-status" ref={gameStatusRef}>
         <div className="game-progress">
-          <p>Question <strong>{run.questionIndex + 1}</strong> of {run.questions.length}</p>
-          <progress aria-hidden="true" value={run.questionIndex + 1} max={run.questions.length} />
+          <p>Question <strong>{run.questionIndex + 1}</strong> of {questionCount}</p>
+          <div
+            className="game-progress-track"
+            role="progressbar"
+            aria-label="Questions completed"
+            aria-valuenow={completedQuestions}
+            aria-valuemax={questionCount}
+          >
+            <span
+              className="game-progress-fill"
+              data-game-over={nextPhase === "game-over" || undefined}
+              style={{ transform: `scaleX(${completedQuestions / questionCount})` }}
+            />
+          </div>
         </div>
         <LivesDisplay remaining={run.lives} total={startingLives} lostLife={lostLife} />
       </div>
@@ -63,7 +79,7 @@ export function Game({ initialQuestions }: { initialQuestions: readonly PlayerQu
           <GuessReveal
             result={run.result}
             headingRef={headingRef}
-            continueLabel={advanceRun(run).phase === "guessing" ? "Next Question" : "View Results"}
+            continueLabel={nextPhase === "guessing" ? "Next Question" : "View Results"}
             onContinue={() => setRun(advanceRun)}
           />
         ) : (
