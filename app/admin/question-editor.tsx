@@ -40,6 +40,7 @@ export function QuestionEditor({ question }: { question?: Question }) {
       id: name,
       name,
       className: "form-field",
+      autoComplete: "off",
       defaultValue: state.values[name],
       "aria-invalid": Boolean(state.errors?.[name]) || undefined,
       "aria-describedby": state.errors?.[name] ? `${name}-error` : undefined,
@@ -57,6 +58,7 @@ export function QuestionEditor({ question }: { question?: Question }) {
       className="admin-form admin-question-editor question-card"
       action={action}
       onSubmit={handleSubmit}
+      autoComplete="off"
       noValidate
     >
       <fieldset className="admin-fields" disabled={pending}>
