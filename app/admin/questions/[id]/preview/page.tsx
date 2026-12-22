@@ -23,12 +23,6 @@ export default async function PreviewQuestionPage({ params }: { params: Promise<
         <Link href={`/admin/questions/${id}/edit`}>Edit Question</Link>
       </header>
       <QuestionCard question={question}>
-        {question.youtubeVideoId && (
-          <p className="admin-clip-timing">
-            Starts at {question.startSeconds}s
-            {question.endSeconds !== undefined && ` · Ends at ${question.endSeconds}s`}
-          </p>
-        )}
         <section className="guess-result">
           <h3>Answer Reveal</h3>
           <QuestionDetails details={question} />

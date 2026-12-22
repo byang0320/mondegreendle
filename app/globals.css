@@ -497,6 +497,7 @@ button {
 .clip-stage {
   position: relative;
   isolation: isolate;
+  display: grid;
   overflow: hidden;
   border-radius: 0.5rem;
   background: var(--forest-deep);
@@ -504,6 +505,7 @@ button {
 
 .youtube-frame {
   position: relative;
+  grid-area: 1 / 1;
   width: 100%;
   aspect-ratio: 16 / 9;
   /* YouTube requires at least 200px of player height. */
@@ -523,9 +525,8 @@ button {
 }
 
 .clip-sleeve {
-  position: absolute;
-  inset: 0;
   display: grid;
+  grid-area: 1 / 1;
   align-content: center;
   justify-items: center;
   gap: 0.875rem;
@@ -571,7 +572,7 @@ button {
 }
 
 .clip-sleeve p {
-  max-width: 28ch;
+  max-width: 52ch;
   color: inherit;
   text-wrap: balance;
 }
@@ -608,10 +609,12 @@ button {
 .clip-recovery {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.875rem;
+  gap: 0.5rem;
   margin-top: 0.625rem;
-  font-size: 0.875rem;
+}
+
+.clip-recovery a {
+  flex: 1 1 9rem;
 }
 
 .guess {
@@ -978,7 +981,7 @@ button {
   background: #712b23;
 }
 
-.question-card .admin-clip-timing {
+.question-card .clip-timing {
   margin-top: 0.75rem;
 }
 

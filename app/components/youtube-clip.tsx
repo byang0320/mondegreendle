@@ -142,7 +142,13 @@ export function YouTubeClip({ videoId, title, startSeconds, endSeconds }: YouTub
           <div className="clip-sleeve">
             <span className="clip-record" aria-hidden="true" />
             <p role="status">
-              {playback === "loading" ? "Loading the YouTube clip…" : "The embedded clip is unavailable."}
+              {playback === "loading" ? "Loading the YouTube clip…" : (
+                <>
+                  The embedded clip is unavailable.
+                  <br />
+                  Click the button below to open the video in a new tab.
+                </>
+              )}
             </p>
           </div>
         )}
@@ -169,8 +175,9 @@ export function YouTubeClip({ videoId, title, startSeconds, endSeconds }: YouTub
       {playbackBlocked && <p role="status">Press play inside the video to start the clip.</p>}
       {playback === "error" && (
         <div className="clip-recovery">
-          <button type="button" className="game-button" onClick={retry}>Retry Clip</button>
+          <button type="button" className="game-button button-secondary" onClick={retry}>Retry Clip</button>
           <a
+            className="game-button"
             href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&t=${Math.floor(startSeconds)}s`}
             target="_blank"
             rel="noopener"
