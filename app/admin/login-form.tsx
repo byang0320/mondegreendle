@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { ButtonLoadingLabel } from "../components/button-loading-label";
 import { loginAdmin } from "./actions";
 
 export function LoginForm() {
@@ -26,7 +27,7 @@ export function LoginForm() {
         {state.error && <span id="admin-passcode-error" className="form-field-error" role="alert">{state.error}</span>}
       </div>
       <button type="submit" className="game-button" disabled={pending}>
-        {pending ? "Signing In…" : "Sign In"}
+        {pending ? <ButtonLoadingLabel label="Signing In" /> : "Sign In"}
       </button>
     </form>
   );

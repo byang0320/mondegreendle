@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { emptyGuessMessage, maxGuessLength, type GuessResponse, type RevealedGuess } from "@/lib/game/guess";
+import { ButtonLoadingLabel } from "./button-loading-label";
 
 type GuessFormProps = {
   questionId: string;
@@ -87,12 +88,7 @@ export function GuessForm({ questionId, onGraded }: GuessFormProps) {
         </div>
         <button type="submit" className="game-button" disabled={pending}>
           {pending ? (
-            <>
-              <span aria-hidden="true">
-                Checking<span className="checking-dots"><span>.</span><span>.</span><span>.</span></span>
-              </span>
-              <span className="sr-only">Checking…</span>
-            </>
+            <ButtonLoadingLabel label="Checking" />
           ) : (
             <>Submit Guess <span aria-hidden="true">→</span></>
           )}

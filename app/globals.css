@@ -1025,16 +1025,16 @@ button {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .checking-dots > span {
+  .loading-dots > span {
     display: inline-block;
-    animation: checking-dot-bounce 900ms ease-in-out infinite;
+    animation: loading-dot-bounce 900ms ease-in-out infinite;
   }
 
-  .checking-dots > span:nth-child(2) {
+  .loading-dots > span:nth-child(2) {
     animation-delay: 130ms;
   }
 
-  .checking-dots > span:nth-child(3) {
+  .loading-dots > span:nth-child(3) {
     animation-delay: 260ms;
   }
 
@@ -1104,7 +1104,7 @@ button {
   }
 }
 
-@keyframes checking-dot-bounce {
+@keyframes loading-dot-bounce {
   0%, 32%, 100% { transform: translateY(0); }
   16% { transform: translateY(-0.25em); }
 }

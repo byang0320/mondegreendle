@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useEffect, useRef, type FormEvent } from "react";
 import { questionFieldLimits, questionFormValues, type QuestionField } from "@/lib/admin/question-form";
 import type { Question } from "@/lib/questions/types";
+import { ButtonLoadingLabel } from "../components/button-loading-label";
 import { saveAdminQuestion } from "./actions";
 
 const textFields = [
@@ -76,7 +77,7 @@ export function QuestionEditor({ question }: { question?: Question }) {
       </fieldset>
       {state.error && <span className="form-field-error" role="alert">{state.error}</span>}
       <button type="submit" className="game-button" disabled={pending}>
-        {pending ? "Saving…" : "Save Question"}
+        {pending ? <ButtonLoadingLabel label="Saving Question" /> : "Save Question"}
       </button>
     </form>
   );

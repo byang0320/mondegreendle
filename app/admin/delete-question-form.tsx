@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { ButtonLoadingLabel } from "../components/button-loading-label";
 import { deleteAdminQuestion } from "./actions";
 
 export function DeleteQuestionForm({ id }: { id: string }) {
@@ -13,7 +14,7 @@ export function DeleteQuestionForm({ id }: { id: string }) {
         <p>Permanently remove this question from the bank.</p>
         {state.error && <span className="form-field-error" role="alert">{state.error}</span>}
         <button type="submit" className="game-button admin-danger" disabled={pending}>
-          {pending ? "Deleting…" : "Delete Permanently"}
+          {pending ? <ButtonLoadingLabel label="Deleting" /> : "Delete Permanently"}
         </button>
       </form>
     </details>
