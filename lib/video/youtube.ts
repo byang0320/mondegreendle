@@ -83,6 +83,8 @@ export function youtubeEmbedUrl(clip: VideoClip, origin: string): string {
     autoplay: "0",
     playsinline: "1",
     controls: "0",
+    // Best-effort captions-off value for YouTube embeds.
+    cc_load_policy: "3",
     disablekb: "1",
     rel: "0",
     start: String(Math.floor(clip.startSeconds)),
