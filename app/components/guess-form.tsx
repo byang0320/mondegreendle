@@ -86,7 +86,16 @@ export function GuessForm({ questionId, onGraded }: GuessFormProps) {
           )}
         </div>
         <button type="submit" className="game-button" disabled={pending}>
-          {pending ? "Checking…" : "Submit Guess"} <span aria-hidden="true">→</span>
+          {pending ? (
+            <>
+              <span aria-hidden="true">
+                Checking<span className="checking-dots"><span>.</span><span>.</span><span>.</span></span>
+              </span>
+              <span className="sr-only">Checking…</span>
+            </>
+          ) : (
+            <>Submit Guess <span aria-hidden="true">→</span></>
+          )}
         </button>
       </div>
     </form>

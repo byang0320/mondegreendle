@@ -41,7 +41,8 @@ export function HowToPlay() {
         <p>A <strong>mondegreen</strong> is a misheard lyric. Can you hear what the singer really said?</p>
         <ol>
           <li><strong>Listen</strong> to the clip.</li>
-          <li><strong>Guess</strong> the actual lyric you think is being sung.</li>
+          <li><strong>Guess</strong> the actual lyric you think is being sung (not the mondegreen).</li>
+          <li><strong>Read</strong> interesting legal history and a fun fact about the song you just listened to.</li>
           <li><strong>Keep going.</strong> A wrong guess costs a life. You start with {startingLives}.</li>
           <li><strong>Finish</strong> when you run out of lives, or when you exhaust all questions in the bank.</li>
         </ol>

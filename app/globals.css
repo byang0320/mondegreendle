@@ -418,7 +418,7 @@ button {
   gap: 0.0625em;
   color: var(--rust);
   font-family: system-ui, sans-serif;
-  font-size: 1.125rem;
+  font-size: 1.5rem;
   line-height: 1;
 }
 
@@ -1025,6 +1025,19 @@ button {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .checking-dots > span {
+    display: inline-block;
+    animation: checking-dot-bounce 900ms ease-in-out infinite;
+  }
+
+  .checking-dots > span:nth-child(2) {
+    animation-delay: 130ms;
+  }
+
+  .checking-dots > span:nth-child(3) {
+    animation-delay: 260ms;
+  }
+
   .game-question, .guess-result {
     animation: rise-in 220ms ease-out both;
   }
@@ -1048,7 +1061,7 @@ button {
   .heart-shatter::before {
     position: absolute;
     inset: 0;
-    border: 2px solid currentColor;
+    border: 0.11em solid currentColor;
     border-radius: 50%;
     content: "";
     animation: heart-burst-ring 650ms 140ms ease-out both;
@@ -1064,31 +1077,36 @@ button {
 
   .heart-shard-upper-left {
     clip-path: polygon(0 0, 54% 0, 49% 29%, 58% 47%, 37% 57%, 0 52%);
-    --shard-x: -0.85rem;
-    --shard-y: -0.7rem;
+    --shard-x: -0.76em;
+    --shard-y: -0.62em;
     --shard-rotation: -45deg;
   }
 
   .heart-shard-upper-right {
     clip-path: polygon(54% 0, 100% 0, 100% 52%, 62% 62%, 58% 47%, 49% 29%);
-    --shard-x: 0.95rem;
-    --shard-y: -0.65rem;
+    --shard-x: 0.84em;
+    --shard-y: -0.58em;
     --shard-rotation: 55deg;
   }
 
   .heart-shard-lower-left {
     clip-path: polygon(0 52%, 37% 57%, 58% 47%, 53% 69%, 49% 100%, 0 100%);
-    --shard-x: -0.65rem;
-    --shard-y: 0.8rem;
+    --shard-x: -0.58em;
+    --shard-y: 0.71em;
     --shard-rotation: -70deg;
   }
 
   .heart-shard-lower-right {
     clip-path: polygon(58% 47%, 62% 62%, 100% 52%, 100% 100%, 49% 100%, 53% 69%);
-    --shard-x: 0.65rem;
-    --shard-y: 0.95rem;
+    --shard-x: 0.58em;
+    --shard-y: 0.84em;
     --shard-rotation: 80deg;
   }
+}
+
+@keyframes checking-dot-bounce {
+  0%, 32%, 100% { transform: translateY(0); }
+  16% { transform: translateY(-0.25em); }
 }
 
 @keyframes rise-in {
